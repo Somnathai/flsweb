@@ -34,8 +34,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FLS | Fat Loss and Health Coaching for Busy Professionals</title>
   <meta name="description" content="1:1 coaching to lose body fat and improve blood sugar, cholesterol and liver health markers. Built around your schedule and your food. Book a free call with Sahil.">
-  <link rel="icon" type="image/png" href="/static/logo.png">
-  <link rel="apple-touch-icon" href="/static/logo.png">
+  <link rel="icon" type="image/png" href="/static/logo-180.png">
+  <link rel="apple-touch-icon" href="/static/logo-180.png">
+  <link rel="preload" as="image" href="/static/hero.webp" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -384,6 +385,39 @@
     .who-not strong { color: var(--text); }
     .trans-note { max-width: 700px; margin: 2rem auto 0; font-size: 0.8125rem; color: var(--muted); line-height: 1.6; text-align: center; }
     .foot-disc { flex-basis: 100%; font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+    /* Application pop-up shown before Calendly */
+    body.modal-open { overflow: hidden; }
+    .apply { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(5,10,20,0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .2s ease; }
+    .apply[hidden] { display: none; }
+    .apply.open { opacity: 1; }
+    .apply-box { position: relative; width: 100%; max-width: 520px; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem 1.75rem 1.5rem; text-align: left; box-shadow: 0 24px 64px rgba(0,0,0,0.45); transform: translateY(12px); transition: transform .2s ease; }
+    .apply.open .apply-box { transform: none; }
+    .apply-x { position: absolute; top: 0.625rem; right: 0.625rem; width: 44px; height: 44px; border-radius: 50%; color: var(--muted); font-size: 1.75rem; line-height: 1; }
+    .apply-x:hover { color: var(--text); background: var(--purple-dim); }
+    .apply-box h2 { font-size: 1.5rem; color: var(--text); margin: 0 2.5rem 0.375rem 0; }
+    .apply-sub { color: var(--text2); font-size: 0.9375rem; margin-bottom: 1.25rem; }
+    .apply-q { display: flex; gap: 0.875rem; align-items: flex-start; padding: 1rem; border: 1px solid var(--border2); border-radius: var(--r); margin-bottom: 0.75rem; cursor: pointer; color: var(--text2); font-size: 0.9375rem; line-height: 1.55; transition: border-color .2s, background .2s; }
+    .apply-q:hover { border-color: var(--border); }
+    .apply-q:has(input:checked) { border-color: var(--purple); background: var(--purple-dim); }
+    .apply-q input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--purple); cursor: pointer; }
+    .apply-q input:focus-visible { outline: 2px solid var(--purple-lt); outline-offset: 3px; }
+    .apply-q b { display: block; color: var(--text); font-weight: 700; margin-bottom: 0.125rem; }
+    .apply-box .btn { width: 100%; justify-content: center; margin-top: 0.5rem; }
+    .apply-box .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+    .apply-next { font-size: 0.8125rem; color: var(--muted); text-align: center; margin-top: 0.75rem; }
+    .apply-alt { font-size: 0.8125rem; color: var(--muted); text-align: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border2); line-height: 1.6; }
+    .apply-alt a, .apply-alt button { color: var(--purple-lt); text-decoration: underline; font-size: inherit; font-weight: 600; padding: 0; }
+    @media (prefers-reduced-motion: reduce) { .apply, .apply-box { transition: none; } }
+    @media (max-width: 600px) {
+      .apply { padding: 0.75rem; }
+      .apply-box { padding: 1.375rem 1.125rem 1.125rem; }
+      .apply-box h2 { font-size: 1.25rem; }
+      .apply-sub { font-size: 0.875rem; margin-bottom: 0.875rem; }
+      .apply-q { padding: 0.75rem 0.875rem; margin-bottom: 0.5rem; font-size: 0.875rem; line-height: 1.45; }
+      .apply-next { margin-top: 0.5rem; }
+      .apply-alt { margin-top: 0.75rem; padding-top: 0.75rem; }
+    }
+
     /* Tap support for result cards (phones have no hover) */
     .fly-card { cursor: pointer; }
     .fly-card.show img.bg { transform: scale(1.06); filter: brightness(.5) blur(2px); }
@@ -490,7 +524,7 @@
   <div class="nav-in">
     <div class="nav-logo">
       <a href="#hero" aria-label="FLS Health — home">
-        <img src="/static/logo.png" alt="FLS Health" class="logo-img">
+        <img src="/static/logo.webp" width="56" height="56" alt="FLS Health" class="logo-img">
       </a>
     </div>
     <div class="nav-links">
@@ -549,7 +583,7 @@
     </div>
     <div class="hero-photo-wrap fade-up d2">
       <div class="hero-photo-box">
-        <img src="/static/hero.png" width="600" height="750" alt="FLS coach" loading="eager">
+        <img src="/static/hero.webp" width="800" height="1000" alt="FLS coach" loading="eager" fetchpriority="high" decoding="async">
         <div class="hero-photo-overlay"></div>
       </div>
       <div class="float-badge float-badge-1">
@@ -566,7 +600,7 @@
     <div class="trans-track">
       <!-- 1.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/1.png" alt="">
+        <img class="bg" src="/static/1.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">Blood sugar improved</div></div>
@@ -575,7 +609,7 @@
       </div>
       <!-- card1.jpg -->
       <div class="fly-card">
-        <img class="bg" src="/static/card1.jpg" alt="">
+        <img class="bg" src="/static/card1.webp" width="640" height="1138" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">7<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -584,7 +618,7 @@
       </div>
       <!-- 2.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/2.png" alt="">
+        <img class="bg" src="/static/2.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -593,7 +627,7 @@
       </div>
       <!-- 3.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/3.png" alt="">
+        <img class="bg" src="/static/3.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">9<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -602,7 +636,7 @@
       </div>
       <!-- 4.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/4.png" alt="">
+        <img class="bg" src="/static/4.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -611,7 +645,7 @@
       </div>
       <!-- 5.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/5.png" alt="">
+        <img class="bg" src="/static/5.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -620,7 +654,7 @@
       </div>
       <!-- 6.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/6.png" alt="">
+        <img class="bg" src="/static/6.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -629,7 +663,7 @@
       </div>
       <!-- 7.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/7.png" alt="">
+        <img class="bg" src="/static/7.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">22<small>kg</small></div><div class="lbl">Blood pressure improved</div></div>
@@ -638,7 +672,7 @@
       </div>
       <!-- 8.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/8.png" alt="">
+        <img class="bg" src="/static/8.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">6<small>kg</small></div><div class="lbl">Less bloating &amp; acidity</div></div>
@@ -647,7 +681,7 @@
       </div>
       <!-- 9.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/9.png" alt="">
+        <img class="bg" src="/static/9.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">Blood pressure improved</div></div>
@@ -741,7 +775,7 @@
     <div class="about-grid">
       <div class="fade-up">
         <div class="about-photo-box">
-          <img src="/static/hero.png" width="600" height="780" alt="" loading="lazy">
+          <img src="/static/hero.webp" width="800" height="1000" alt="" loading="lazy" decoding="async">
           <div class="about-photo-badge">
             <div class="apb-n">50 kg</div>
             <div class="apb-l">lost personally</div>
@@ -778,7 +812,7 @@
     <div class="trans-track" id="flyTrack">
       <!-- 1.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/1.png" alt="">
+        <img class="bg" src="/static/1.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">Blood sugar improved</div></div>
@@ -787,7 +821,7 @@
       </div>
       <!-- card1.jpg -->
       <div class="fly-card">
-        <img class="bg" src="/static/card1.jpg" alt="">
+        <img class="bg" src="/static/card1.webp" width="640" height="1138" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">7<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -796,7 +830,7 @@
       </div>
       <!-- 2.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/2.png" alt="">
+        <img class="bg" src="/static/2.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -805,7 +839,7 @@
       </div>
       <!-- 3.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/3.png" alt="">
+        <img class="bg" src="/static/3.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">9<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -814,7 +848,7 @@
       </div>
       <!-- 4.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/4.png" alt="">
+        <img class="bg" src="/static/4.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -828,7 +862,7 @@
     <div class="trans-track trans-track-rev" id="flyTrack2">
       <!-- 5.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/5.png" alt="">
+        <img class="bg" src="/static/5.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -837,7 +871,7 @@
       </div>
       <!-- 6.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/6.png" alt="">
+        <img class="bg" src="/static/6.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
@@ -846,7 +880,7 @@
       </div>
       <!-- 7.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/7.png" alt="">
+        <img class="bg" src="/static/7.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">22<small>kg</small></div><div class="lbl">Blood pressure improved</div></div>
@@ -855,7 +889,7 @@
       </div>
       <!-- 8.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/8.png" alt="">
+        <img class="bg" src="/static/8.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">6<small>kg</small></div><div class="lbl">Less bloating &amp; acidity</div></div>
@@ -864,7 +898,7 @@
       </div>
       <!-- 9.png -->
       <div class="fly-card">
-        <img class="bg" src="/static/9.png" alt="">
+        <img class="bg" src="/static/9.webp" width="640" height="800" alt="" decoding="async">
         <div class="fly-grad"></div>
         <span class="fly-hint">Tap to see the numbers</span>
         <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">Blood pressure improved</div></div>
@@ -971,6 +1005,21 @@
   </div>
 </footer>
 
+<!-- ════════ APPLICATION POP-UP (opens before Calendly) ════════ -->
+<div class="apply" id="apply" hidden role="dialog" aria-modal="true" aria-labelledby="apply-title">
+  <form class="apply-box" id="applyForm" novalidate>
+    <button type="button" class="apply-x" onclick="closeApply()" aria-label="Close">&times;</button>
+    <h2 id="apply-title">Apply for your free consultation</h2>
+    <p class="apply-sub">3 quick questions. Tick all three to see Sahil's available times.</p>
+    <label class="apply-q"><input type="checkbox" name="start"><span><b>When do you want to start?</b>I want to start within the next month.</span></label>
+    <label class="apply-q"><input type="checkbox" name="budget"><span><b>FLS programs start from &#8377;35,000 for a minimum of 3 months.</b>That's within what I'm ready to invest in my health.</span></label>
+    <label class="apply-q"><input type="checkbox" name="consent"><span><b>Can we contact you on WhatsApp?</b>I agree that FLS can contact me on WhatsApp about coaching.</span></label>
+    <button type="submit" class="btn btn-purple btn-lg" id="applyGo" disabled>See available times</button>
+    <p class="apply-next">Next, you pick a time for your free 30 minute call. Sahil will message you on WhatsApp to confirm.</p>
+    <p class="apply-alt">Not ready yet? Follow <a href="https://www.instagram.com/fatlosswithsahil/" target="_blank" rel="noopener">@fatlosswithsahil</a> on Instagram for free tips, or <button type="button" onclick="openWhatsApp()">message us on WhatsApp</button> whenever you're ready.</p>
+  </form>
+</div>
+
 <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 
 <script>
@@ -989,8 +1038,50 @@
     try { if (window.fbq && metaEvent) fbq('track', metaEvent); } catch(e) {}
   }
 
+  /* Every "Book" button calls openCalendly(): it now opens the application
+     pop-up first. Calendly opens only once all three boxes are ticked. */
+  const applyEl = document.getElementById('apply');
+  const applyForm = document.getElementById('applyForm');
+  const applyGo = document.getElementById('applyGo');
+  const applyBoxes = [...applyForm.querySelectorAll('input[type=checkbox]')];
+  let applyReturnFocus = null;
+
   function openCalendly() {
     trackEvent('book_call_click');
+    applyReturnFocus = document.activeElement;
+    applyEl.hidden = false;
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(() => applyEl.classList.add('open'));
+    applyBoxes[0].focus();
+    return false;
+  }
+  function closeApply() {
+    applyEl.classList.remove('open');
+    applyEl.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (applyReturnFocus && applyReturnFocus.focus) applyReturnFocus.focus();
+  }
+  applyForm.addEventListener('change', () => { applyGo.disabled = !applyBoxes.every(b => b.checked); });
+  applyForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!applyBoxes.every(b => b.checked)) return;
+    trackEvent('application_submitted', 'Lead');
+    closeApply();
+    goToCalendly();
+  });
+  applyEl.addEventListener('click', e => { if (e.target === applyEl) closeApply(); });
+  document.addEventListener('keydown', e => {
+    if (applyEl.hidden) return;
+    if (e.key === 'Escape') { closeApply(); return; }
+    if (e.key === 'Tab') {               /* keep keyboard focus inside the pop-up */
+      const f = [...applyEl.querySelectorAll('button:not([disabled]), input, a[href]')];
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  function goToCalendly() {
     if (window.Calendly) { Calendly.initPopupWidget({ url: CALENDLY_URL }); }
     else { window.open(CALENDLY_URL, '_blank', 'noopener'); }
     return false;
