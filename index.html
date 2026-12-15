@@ -40,7 +40,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <link rel="preconnect" href="https://calendly.com">
+  <link rel="preconnect" href="https://assets.calendly.com" crossorigin>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -404,6 +405,31 @@
     .apply-q b { display: block; color: var(--text); font-weight: 700; margin-bottom: 0.125rem; }
     .apply-box .btn { width: 100%; justify-content: center; margin-top: 0.5rem; }
     .apply-box .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+    .apply-box.wide { max-width: 720px; }
+    .apply-f { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+    .apply-f > label, .apply-f legend { display: block; padding: 0; margin-bottom: 0.45rem; font-weight: 700; font-size: 0.9375rem; line-height: 1.45; color: var(--text); }
+    .apply-f input[type=text], .apply-f input[type=tel] { width: 100%; min-height: 48px; padding: 0.75rem 0.875rem; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--border2); border-radius: 10px; }
+    .apply-f input[type=text]:focus, .apply-f input[type=tel]:focus { outline: 2px solid var(--purple-lt); outline-offset: 1px; border-color: var(--purple); }
+    .apply-f input[aria-invalid=true] { border-color: #F87171; }
+    .apply-help { font-size: 0.8125rem; color: var(--muted); margin-top: 0.35rem; }
+    .apply-err { font-size: 0.8125rem; color: #F87171; margin-top: 0.35rem; }
+    .apply-err:empty { display: none; }
+    [data-theme="light"] .apply-err { color: #DC2626; }
+    .apply-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .apply-opt { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.55rem 0.95rem; border: 1px solid var(--border2); border-radius: 100px; cursor: pointer; color: var(--text2); font-size: 0.875rem; transition: border-color .2s, background .2s; }
+    .apply-opt:hover { border-color: var(--border); }
+    .apply-opt:has(input:checked) { border-color: var(--purple); background: var(--purple-dim); color: var(--text); }
+    .apply-opt input { width: 18px; height: 18px; margin: 0; accent-color: var(--purple); }
+    .apply-opt input:focus-visible { outline: 2px solid var(--purple-lt); outline-offset: 2px; }
+    .apply-q + .apply-err { margin: -0.4rem 0 0.75rem; }
+    .apply-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .apply-step h2:focus { outline: none; }
+    .apply-sub a { color: var(--purple-lt); text-decoration: underline; font-weight: 600; }
+    .apply-cal { height: 660px; max-height: calc(100dvh - 15rem); min-height: 420px; border-radius: 12px; overflow: hidden; background: #fff; }
+    .apply-cal iframe { display: block; width: 100%; height: 100%; border: 0; }
+    /* Waiting calendar: in place but invisible behind the form, so Calendly loads and draws it early */
+    .apply-off { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; opacity: 0; z-index: -1; pointer-events: none; }
+    .apply-next a { color: var(--purple-lt); text-decoration: underline; }
     .apply-next { font-size: 0.8125rem; color: var(--muted); text-align: center; margin-top: 0.75rem; }
     .apply-alt { font-size: 0.8125rem; color: var(--muted); text-align: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border2); line-height: 1.6; }
     .apply-alt a, .apply-alt button { color: var(--purple-lt); text-decoration: underline; font-size: inherit; font-weight: 600; padding: 0; }
@@ -1005,28 +1031,92 @@
   </div>
 </footer>
 
-<!-- ════════ APPLICATION POP-UP (opens before Calendly) ════════ -->
+<!-- ════════ APPLICATION FORM (opens before Calendly) ════════ -->
 <div class="apply" id="apply" hidden role="dialog" aria-modal="true" aria-labelledby="apply-title">
-  <form class="apply-box" id="applyForm" novalidate>
+  <div class="apply-box" id="applyBox">
     <button type="button" class="apply-x" onclick="closeApply()" aria-label="Close">&times;</button>
-    <h2 id="apply-title">Apply for your free consultation</h2>
-    <p class="apply-sub">3 quick questions. Tick all three to see Sahil's available times.</p>
-    <label class="apply-q"><input type="checkbox" name="start"><span><b>When do you want to start?</b>I want to start within the next month.</span></label>
-    <label class="apply-q"><input type="checkbox" name="budget"><span><b>FLS programs start from &#8377;35,000 for a minimum of 3 months.</b>That's within what I'm ready to invest in my health.</span></label>
-    <label class="apply-q"><input type="checkbox" name="consent"><span><b>Can we contact you on WhatsApp?</b>I agree that FLS can contact me on WhatsApp about coaching.</span></label>
-    <button type="submit" class="btn btn-purple btn-lg" id="applyGo" disabled>See available times</button>
-    <p class="apply-next">Next, you pick a time for your free 30 minute call. Sahil will message you on WhatsApp to confirm.</p>
-    <p class="apply-alt">Not ready yet? Follow <a href="https://www.instagram.com/fatlosswithsahil/" target="_blank" rel="noopener">@fatlosswithsahil</a> on Instagram for free tips, or <button type="button" onclick="openWhatsApp()">message us on WhatsApp</button> whenever you're ready.</p>
-  </form>
+
+    <!-- Step 1: the form -->
+    <form class="apply-step" id="applyForm" novalidate>
+      <h2 id="apply-title">Apply for your free consultation</h2>
+      <p class="apply-sub">4 quick questions. Takes under a minute.</p>
+
+      <div class="apply-f">
+        <label for="apName">Full name</label>
+        <input id="apName" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="apNameErr">
+        <p class="apply-err" id="apNameErr" role="alert"></p>
+      </div>
+
+      <div class="apply-f">
+        <label for="apPhone">WhatsApp number</label>
+        <input id="apPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210" aria-describedby="apPhoneHelp apPhoneErr">
+        <p class="apply-help" id="apPhoneHelp">Sahil will confirm your call here.</p>
+        <p class="apply-err" id="apPhoneErr" role="alert"></p>
+      </div>
+
+      <fieldset class="apply-f" aria-describedby="apStartErr">
+        <legend>When do you want to start?</legend>
+        <div class="apply-opts">
+          <label class="apply-opt"><input type="radio" name="start" value="Within 2 weeks"><span>Within 2 weeks</span></label>
+          <label class="apply-opt"><input type="radio" name="start" value="Within a month"><span>Within a month</span></label>
+          <label class="apply-opt"><input type="radio" name="start" value="Just exploring for now"><span>Just exploring for now</span></label>
+        </div>
+        <p class="apply-err" id="apStartErr" role="alert"></p>
+      </fieldset>
+
+      <fieldset class="apply-f" aria-describedby="apBudgetErr">
+        <legend>FLS programs start from &#8377;35,000 for a minimum of 3 months. Is that within what you're ready to invest in your health?</legend>
+        <div class="apply-opts">
+          <label class="apply-opt"><input type="radio" name="budget" value="Yes"><span>Yes</span></label>
+          <label class="apply-opt"><input type="radio" name="budget" value="I'd like to discuss options"><span>I'd like to discuss options</span></label>
+          <label class="apply-opt"><input type="radio" name="budget" value="No, not right now"><span>No, not right now</span></label>
+        </div>
+        <p class="apply-err" id="apBudgetErr" role="alert"></p>
+      </fieldset>
+
+      <label class="apply-q"><input type="checkbox" name="consent" id="apConsent" aria-describedby="apConsentErr"><span>I agree that FLS can contact me on WhatsApp about coaching.</span></label>
+      <p class="apply-err" id="apConsentErr" role="alert"></p>
+
+      <!-- Left empty by people; spam bots fill it in -->
+      <input type="text" name="website" class="apply-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" class="btn btn-purple btn-lg">See available times</button>
+    </form>
+
+    <!-- Step 2a: good fit, Calendly opens here -->
+    <div class="apply-step apply-off" id="applyBook" inert>
+      <h2 tabindex="-1">You're a good fit. Pick a time for your free call.</h2>
+      <p class="apply-sub">Sahil will message you on WhatsApp to confirm.</p>
+      <div class="apply-cal" id="applyCal"></div>
+      <p class="apply-next">Calendar not loading? <a id="applyCalLink" href="#" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+    </div>
+
+    <!-- Step 3: call booked -->
+    <div class="apply-step" id="applyDone" hidden>
+      <h2 tabindex="-1">Thanks, your call is booked.</h2>
+      <p class="apply-sub">You'll get the details by email from Calendly, and Sahil will message you on WhatsApp to confirm. Talk soon.</p>
+      <button type="button" class="btn btn-purple btn-lg" onclick="closeApply()">Done</button>
+    </div>
+
+    <!-- Step 2b: not now -->
+    <div class="apply-step" id="applyNot" hidden>
+      <h2 tabindex="-1">Thanks, we've got your details.</h2>
+      <p class="apply-sub">It sounds like now might not be the right time. Follow <a href="https://www.instagram.com/fatlosswithsahil/" target="_blank" rel="noopener">@fatlosswithsahil</a> on Instagram for free tips, and message us on WhatsApp whenever you're ready.</p>
+      <button type="button" class="btn btn-wa btn-lg" onclick="openWhatsApp()">Message on WhatsApp</button>
+    </div>
+  </div>
 </div>
 
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 
 <script>
   /* ↓↓↓ CHANGE THESE TWO LINES ↓↓↓ */
   const CALENDLY_URL = 'https://calendly.com/sanghrajkasahil/30min';
   const WHATSAPP_NUM = '916289983635';
   /* ↑↑↑ CHANGE THESE TWO LINES ↑↑↑ */
+
+  /* Lead tracker sheet: paste the Google Apps Script web app URL here.
+     While empty, form answers are not saved anywhere. */
+  const LEAD_SHEET_URL = '';
 
   const WHATSAPP_MSG = encodeURIComponent("Hi FLS! I'm interested in your health transformation coaching. Could you share details on pricing and availability?");
 
@@ -1038,21 +1128,60 @@
     try { if (window.fbq && metaEvent) fbq('track', metaEvent); } catch(e) {}
   }
 
-  /* Every "Book" button calls openCalendly(): it now opens the application
-     pop-up first. Calendly opens only once all three boxes are ticked. */
+  /* Every "Book" button calls openCalendly(): it opens the application form.
+     Good fit (starting within a month AND price is yes / discuss) → Calendly
+     opens inside the form. Everyone else → "not now" screen.
+     Privacy: name and number go only to the lead sheet (if set), never to
+     Meta or Google. Meta/GA4 receive just the event name. */
   const applyEl = document.getElementById('apply');
+  const applyBox = document.getElementById('applyBox');
   const applyForm = document.getElementById('applyForm');
-  const applyGo = document.getElementById('applyGo');
-  const applyBoxes = [...applyForm.querySelectorAll('input[type=checkbox]')];
+  const applyBook = document.getElementById('applyBook');
+  const applyNot = document.getElementById('applyNot');
+  const applyDone = document.getElementById('applyDone');
+  const applyCal = document.getElementById('applyCal');
+  const apName = document.getElementById('apName');
+  const apPhone = document.getElementById('apPhone');
+  const apConsent = document.getElementById('apConsent');
+  document.getElementById('applyCalLink').href = CALENDLY_URL;
   let applyReturnFocus = null;
+
+  function showStep(step) {
+    [applyForm, applyNot, applyDone].forEach(s => { s.hidden = s !== step; });
+    /* The booking step is never display:none: while it's not in use it sits
+       invisible behind the form, so the preloading calendar is fully drawn
+       and shows instantly. `inert` keeps it out of keyboard and screen readers. */
+    applyBook.hidden = false;
+    applyBook.classList.toggle('apply-off', step !== applyBook);
+    applyBook.inert = step !== applyBook;
+    applyBox.classList.toggle('wide', step === applyBook);
+    applyBox.scrollTop = 0;
+  }
+  /* The calendar starts loading as soon as the form opens (hidden), so it's
+     ready by the time a good-fit visitor submits. It reloads only if the
+     name changes, to keep the name prefilled. */
+  let calName = null;
+  function loadCal(name) {
+    if (calName === name && applyCal.firstChild) return;
+    calName = name;
+    const q = new URLSearchParams({ embed_domain: location.hostname || 'localhost', embed_type: 'Inline', hide_gdpr_banner: '1' });
+    if (name) q.set('name', name);
+    const f = document.createElement('iframe');
+    f.src = CALENDLY_URL + '?' + q.toString();
+    f.title = 'Pick a time for your free call';
+    f.loading = 'eager';
+    applyCal.replaceChildren(f);
+  }
 
   function openCalendly() {
     trackEvent('book_call_click');
     applyReturnFocus = document.activeElement;
+    showStep(applyForm);
+    loadCal(apName.value.trim());
     applyEl.hidden = false;
     document.body.classList.add('modal-open');
     requestAnimationFrame(() => applyEl.classList.add('open'));
-    applyBoxes[0].focus();
+    apName.focus();
     return false;
   }
   function closeApply() {
@@ -1061,31 +1190,82 @@
     document.body.classList.remove('modal-open');
     if (applyReturnFocus && applyReturnFocus.focus) applyReturnFocus.focus();
   }
-  applyForm.addEventListener('change', () => { applyGo.disabled = !applyBoxes.every(b => b.checked); });
+
+  function setErr(id, msg, input) {
+    document.getElementById(id).textContent = msg;
+    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  }
+  function picked(name) {
+    const r = applyForm.querySelector(`input[name="${name}"]:checked`);
+    return r ? r.value : '';
+  }
+  function validateApply() {
+    const name = apName.value.trim();
+    const digits = apPhone.value.replace(/\D/g, '');
+    const checks = [
+      [setErr('apNameErr', name.length >= 2 ? '' : 'Please enter your full name.', apName), apName],
+      [setErr('apPhoneErr', digits.length >= 10 && digits.length <= 15 ? '' : 'Please enter a valid WhatsApp number.', apPhone), apPhone],
+      [setErr('apStartErr', picked('start') ? '' : 'Please choose one option.'), applyForm.querySelector('input[name="start"]')],
+      [setErr('apBudgetErr', picked('budget') ? '' : 'Please choose one option.'), applyForm.querySelector('input[name="budget"]')],
+      [setErr('apConsentErr', apConsent.checked ? '' : 'Please tick this box so Sahil can confirm your call on WhatsApp.', apConsent), apConsent],
+    ];
+    const bad = checks.find(c => !c[0]);
+    if (bad) bad[1].focus();
+    return !bad;
+  }
+  /* Clear a field's error as soon as it's fixed */
+  applyForm.addEventListener('input', e => {
+    if (e.target === apName && apName.value.trim().length >= 2) setErr('apNameErr', '', apName);
+    if (e.target === apPhone && apPhone.value.replace(/\D/g, '').length >= 10) setErr('apPhoneErr', '', apPhone);
+  });
+  applyForm.addEventListener('change', e => {
+    if (e.target === apName && apName.value.trim().length >= 2) loadCal(apName.value.trim());
+    if (e.target.name === 'start') setErr('apStartErr', '');
+    if (e.target.name === 'budget') setErr('apBudgetErr', '');
+    if (e.target === apConsent && apConsent.checked) setErr('apConsentErr', '', apConsent);
+  });
+
+  function saveLead(data) {
+    if (!LEAD_SHEET_URL) return;
+    try { fetch(LEAD_SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(data) }); } catch(e) {}
+  }
+
   applyForm.addEventListener('submit', e => {
     e.preventDefault();
-    if (!applyBoxes.every(b => b.checked)) return;
-    trackEvent('application_submitted', 'Lead');
-    closeApply();
-    goToCalendly();
+    if (!validateApply()) return;
+    const start = picked('start'), budget = picked('budget');
+    const goodFit = (start === 'Within 2 weeks' || start === 'Within a month') &&
+                    (budget === 'Yes' || budget === "I'd like to discuss options");
+    const isBot = applyForm.website.value !== '';
+    if (!isBot) {
+      saveLead({ name: apName.value.trim(), whatsapp: apPhone.value.trim(), start: start, budget: budget,
+                 consent: 'Yes', result: goodFit ? 'Booking screen' : 'Not now' });
+      try { window.dataLayer = window.dataLayer || []; dataLayer.push({ event: 'application_submitted', lead_fit: goodFit ? 'good_fit' : 'not_now' }); } catch(e) {}
+      try { if (window.fbq) fbq('track', 'Lead'); } catch(e) {}
+    }
+    if (goodFit && !isBot) {
+      loadCal(apName.value.trim());
+      showStep(applyBook);
+      applyBook.querySelector('h2').focus();
+    } else {
+      showStep(applyNot);
+      applyNot.querySelector('h2').focus();
+    }
   });
+
   applyEl.addEventListener('click', e => { if (e.target === applyEl) closeApply(); });
   document.addEventListener('keydown', e => {
     if (applyEl.hidden) return;
     if (e.key === 'Escape') { closeApply(); return; }
     if (e.key === 'Tab') {               /* keep keyboard focus inside the pop-up */
-      const f = [...applyEl.querySelectorAll('button:not([disabled]), input, a[href]')];
+      const f = [...applyEl.querySelectorAll('button, input:not([tabindex="-1"]), a[href], iframe')].filter(el => el.offsetParent !== null);
       const first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
 
-  function goToCalendly() {
-    if (window.Calendly) { Calendly.initPopupWidget({ url: CALENDLY_URL }); }
-    else { window.open(CALENDLY_URL, '_blank', 'noopener'); }
-    return false;
-  }
   function openWhatsApp() { trackEvent('whatsapp_click', 'Contact'); window.open('https://wa.me/' + WHATSAPP_NUM + '?text=' + WHATSAPP_MSG, '_blank', 'noopener'); }
 
   /* Calendly tells the page when a call is actually booked. The message
@@ -1093,6 +1273,12 @@
   window.addEventListener('message', function(e) {
     if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
       trackEvent('call_booked', 'Schedule');
+      if (!applyEl.hidden) {
+        showStep(applyDone);
+        applyDone.querySelector('h2').focus();
+      }
+      calName = null;
+      applyCal.replaceChildren();
     }
   });
 
