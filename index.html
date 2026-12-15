@@ -2,9 +2,38 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
+
+  <!-- Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PBZ7WGM7');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1178848807849416');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FLS | Health Transformation Coaching</title>
-  <meta name="description" content="Lose 5–10kg of body fat and reverse PCOD, Type 2 Diabetes, and Fatty Liver with a sustainable, science-backed coaching program for busy professionals.">
+  <title>FLS | Fat Loss and Health Coaching for Busy Professionals</title>
+  <meta name="description" content="1:1 coaching to lose body fat and improve blood sugar, cholesterol and liver health markers. Built around your schedule and your food. Book a free call with Sahil.">
   <link rel="icon" type="image/png" href="/static/logo.png">
   <link rel="apple-touch-icon" href="/static/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -348,6 +377,19 @@
     .fcta-note { font-size: 0.8125rem; color: var(--muted); }
     .fcta-note strong { color: var(--purple-lt); }
 
+    /* Version A additions */
+    .ow-hl em, .inc-hl em { font-style: normal; color: var(--purple-lt); }
+    .hero-note { font-size: 0.875rem; color: var(--muted); margin: -1.25rem auto 2.5rem; }
+    .who-not { max-width: 760px; margin: 2rem auto 0; font-size: 0.9375rem; color: var(--text2); line-height: 1.7; }
+    .who-not strong { color: var(--text); }
+    .trans-note { max-width: 700px; margin: 2rem auto 0; font-size: 0.8125rem; color: var(--muted); line-height: 1.6; text-align: center; }
+    .foot-disc { flex-basis: 100%; font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+    /* Tap support for result cards (phones have no hover) */
+    .fly-card { cursor: pointer; }
+    .fly-card.show img.bg { transform: scale(1.06); filter: brightness(.5) blur(2px); }
+    .fly-card.show .fly-hint { opacity: 0; }
+    .fly-card.show .fly-reveal { opacity: 1; }
+
     footer { background: var(--surface); border-top: 1px solid var(--border2); padding: 2rem; }
     .foot-in { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
     .foot-brand { font-size: 0.875rem; color: var(--muted); }
@@ -436,6 +478,13 @@
 
 <body>
 
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PBZ7WGM7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- Meta Pixel (noscript) -->
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1178848807849416&amp;ev=PageView&amp;noscript=1"></noscript>
+<!-- End Meta Pixel (noscript) -->
+
 <!-- ════════ NAV ════════ -->
 <nav id="nav">
   <div class="nav-in">
@@ -455,7 +504,7 @@
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
       <div class="theme-toggle-thumb"><span id="theme-icon">🌙</span></div>
     </button>
-    <button class="btn btn-purple nav-cta-d" onclick="openCalendly()">Book a Free Call</button>
+    <button class="btn btn-purple nav-cta-d" onclick="openCalendly()">Book a Free Consultation</button>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
@@ -470,7 +519,7 @@
   <a href="#transformations" onclick="closeMenu()">Results</a>
   <a href="#how" onclick="closeMenu()">How It Works</a>
   <a href="#faq" onclick="closeMenu()">FAQ</a>
-  <button class="btn btn-purple btn-lg" onclick="openCalendly();closeMenu()">Book a Free Call</button>
+  <button class="btn btn-purple btn-lg" onclick="openCalendly();closeMenu()">Book a Free Consultation</button>
 </div>
 
 <!-- ════════ 1. HERO ════════ -->
@@ -481,21 +530,22 @@
     <div>
       <div class="hero-badge fade-up">
         <span class="badge-dot"></span>
-        <span class="badge-txt">Science-Backed Coaching · FLS</span>
+        <span class="badge-txt">Health Coaching for Busy Professionals · FLS</span>
       </div>
       <h1 class="hero-hl fade-up d1">
-        Lose 5–10kg of Body Fat &amp; Reverse Lifestyle Conditions — <em>Without Giving Up the Foods You Love.</em>
+        Lose Body Fat and Improve Your Bloodwork, <em>Without Giving Up the Food You Love.</em>
       </h1>
       <p class="hero-sub fade-up d2">
-        A science-backed coaching program for busy, stressed professionals struggling with weight gain, PCOD, Type 2 Diabetes, and Fatty Liver. Build a healthier body with a sustainable plan that fits your life.
+        1:1 coaching for business owners and busy professionals dealing with weight gain, high blood sugar, fatty liver, high cholesterol or gut issues. A plan built around your schedule, your food and your bloodwork, with daily support until it becomes habit.
       </p>
       <div class="hero-ctas fade-up d3">
         <button class="btn btn-purple btn-lg" onclick="openCalendly()">
-          Book a Free Call
+          Book a Free Consultation
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <a href="#transformations" class="btn btn-ghost btn-lg">View Client Transformations</a>
+        <a href="#transformations" class="btn btn-ghost btn-lg">See Client Results</a>
       </div>
+      <p class="hero-note fade-up d3">A free 30 minute call with Sahil. No pressure, no obligation.</p>
     </div>
     <div class="hero-photo-wrap fade-up d2">
       <div class="hero-photo-box">
@@ -518,91 +568,91 @@
       <div class="fly-card">
         <img class="bg" src="/static/1.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">Type 2 diabetes reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">Blood sugar improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">98 → 86 kg</text></svg></div>
-        <div class="fly-cap">Down <b>12 kg</b> (98 → 86 kg) — type 2 diabetes reversed.</div>
+        <div class="fly-cap">Down <b>12 kg</b> (98 → 86 kg), with improved blood sugar markers.</div>
       </div>
       <!-- card1.jpg -->
       <div class="fly-card">
         <img class="bg" src="/static/card1.jpg" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">7<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">7<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">62 → 55 kg</text></svg></div>
-        <div class="fly-cap"><b>7 kg</b> lighter (62 → 55 kg) — PCOD reversed.</div>
+        <div class="fly-cap"><b>7 kg</b> lighter (62 → 55 kg), with improved PCOD symptoms.</div>
       </div>
       <!-- 2.png -->
       <div class="fly-card">
         <img class="bg" src="/static/2.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">58 → 50 kg</text></svg></div>
-        <div class="fly-cap">Lost <b>8 kg</b> (58 → 50 kg) and reversed PCOD.</div>
+        <div class="fly-cap">Lost <b>8 kg</b> (58 → 50 kg), with improved PCOD symptoms.</div>
       </div>
       <!-- 3.png -->
       <div class="fly-card">
         <img class="bg" src="/static/3.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">9<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">9<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">62 → 53 kg</text></svg></div>
-        <div class="fly-cap">From <b>62 kg to 53 kg</b> — 9 kg down, PCOD reversed.</div>
+        <div class="fly-cap">From <b>62 kg to 53 kg</b>, 9 kg down, with improved PCOD symptoms.</div>
       </div>
       <!-- 4.png -->
       <div class="fly-card">
         <img class="bg" src="/static/4.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">60 → 52 kg</text></svg></div>
-        <div class="fly-cap">Lost <b>8 kg</b> (60 → 52 kg) — PCOD reversed.</div>
+        <div class="fly-cap">Lost <b>8 kg</b> (60 → 52 kg), with improved PCOD symptoms.</div>
       </div>
       <!-- 5.png -->
       <div class="fly-card">
         <img class="bg" src="/static/5.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">74 → 62 kg</text></svg></div>
-        <div class="fly-cap">Down <b>12 kg</b> (74 → 62 kg) — PCOD reversed.</div>
+        <div class="fly-cap">Down <b>12 kg</b> (74 → 62 kg), with improved PCOD symptoms.</div>
       </div>
       <!-- 6.png -->
       <div class="fly-card">
         <img class="bg" src="/static/6.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">62 → 54 kg</text></svg></div>
-        <div class="fly-cap"><b>8 kg</b> lighter (62 → 54 kg) — PCOD reversed.</div>
+        <div class="fly-cap"><b>8 kg</b> lighter (62 → 54 kg), with improved PCOD symptoms.</div>
       </div>
       <!-- 7.png -->
       <div class="fly-card">
         <img class="bg" src="/static/7.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">22<small>kg</small></div><div class="lbl">Blood pressure resolved</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">22<small>kg</small></div><div class="lbl">Blood pressure improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,26 85,54 150,86 215,118"/><circle cx="20" cy="26" r="3.5"/><circle cx="85" cy="54" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="118" r="3.5"/><text x="76" y="140">82 → 60 kg</text></svg></div>
-        <div class="fly-cap"><b>22 kg</b> down (82 → 60 kg) — blood pressure resolved.</div>
+        <div class="fly-cap"><b>22 kg</b> down (82 → 60 kg), with improved blood pressure readings.</div>
       </div>
       <!-- 8.png -->
       <div class="fly-card">
         <img class="bg" src="/static/8.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">6<small>kg</small></div><div class="lbl">Bloating &amp; acidity resolved</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">6<small>kg</small></div><div class="lbl">Less bloating &amp; acidity</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,34 85,58 150,84 215,110"/><circle cx="20" cy="34" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="84" r="3.5"/><circle cx="215" cy="110" r="3.5"/><text x="76" y="140">72 → 66 kg</text></svg></div>
-        <div class="fly-cap">Lost <b>6 kg</b> (72 → 66 kg) — chronic bloating and acidity resolved.</div>
+        <div class="fly-cap">Lost <b>6 kg</b> (72 → 66 kg), with much less bloating and acidity.</div>
       </div>
       <!-- 9.png -->
       <div class="fly-card">
         <img class="bg" src="/static/9.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">Blood pressure normalized</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">Blood pressure improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">78 → 70 kg</text></svg></div>
-        <div class="fly-cap">Down <b>8 kg</b> (78 → 70 kg) — blood pressure back in the normal range.</div>
+        <div class="fly-cap">Down <b>8 kg</b> (78 → 70 kg), with blood pressure readings back in the normal range.</div>
       </div>
     </div>
   </div>
@@ -614,15 +664,15 @@
     <div class="ow-grid">
       <div>
         <div class="eyebrow eyebrow-purple fade-up">The real problem</div>
-        <h2 class="ow-hl fade-up d1">Modern life is working against your health.</h2>
-        <p class="ow-p fade-up d2">Long work hours, stress, poor sleep, endless social events, and conflicting nutrition advice make it almost impossible to stay healthy. You try diets, lose a few kilos, then life gets busy — and the weight comes back.</p>
-        <p class="ow-strong fade-up d3">You're not lazy. You're just overwhelmed.</p>
-        <p class="ow-p fade-up d3" style="margin-top:0.75rem;">You don't need more willpower. You need a system that actually works in the real world.</p>
+        <h2 class="ow-hl fade-up d1">Your business grew. <em>Your health paid for it.</em></h2>
+        <p class="ow-p fade-up d2">Long hours, client dinners, travel, stress and short nights add up. The weight creeps on, the reports start showing numbers you don't like, and you find yourself back at the doctor's clinic. You've tried diets. They worked until work got busy.</p>
+        <p class="ow-strong fade-up d3">You're not lazy. You're running on a schedule no diet was designed for.</p>
+        <p class="ow-p fade-up d3" style="margin-top:0.75rem;">You don't need more willpower. You need a plan that fits the life you actually live.</p>
       </div>
       <div class="ow-icons fade-up d2">
         <div class="ow-icon-card"><div class="ic">😰</div><div class="lbl">Chronic Stress</div></div>
         <div class="ow-icon-card"><div class="ic">😴</div><div class="lbl">Poor Sleep</div></div>
-        <div class="ow-icon-card"><div class="ic">🍔</div><div class="lbl">Processed Food</div></div>
+        <div class="ow-icon-card"><div class="ic">🍽️</div><div class="lbl">Business Dinners</div></div>
         <div class="ow-icon-card"><div class="ic">💻</div><div class="lbl">Desk-Bound Days</div></div>
         <div class="ow-icon-card"><div class="ic">⏳</div><div class="lbl">No Time</div></div>
         <div class="ow-icon-card"><div class="ic">🔁</div><div class="lbl">Conflicting Advice</div></div>
@@ -636,16 +686,17 @@
   <div class="sec-in">
     <div class="who-hd fade-up">
       <div class="chip">Is This For You?</div>
-      <h2 class="who-hl">This program is perfect for you if <em>any of this sounds familiar.</em></h2>
+      <h2 class="who-hl">This program is for you if <em>any of this sounds familiar.</em></h2>
     </div>
     <div class="who-grid">
-      <div class="who-card fade-up"><div class="who-check">✓</div><span>You've gained 5–20kg over the last few years.</span></div>
-      <div class="who-card fade-up d1"><div class="who-check">✓</div><span>You're tired of starting and stopping diets.</span></div>
-      <div class="who-card fade-up d2"><div class="who-check">✓</div><span>You have PCOD, Type 2 Diabetes, Fatty Liver, or early metabolic issues.</span></div>
-      <div class="who-card fade-up d3"><div class="who-check">✓</div><span>You want to enjoy family dinners, vacations, and your favourite foods without guilt.</span></div>
-      <div class="who-card fade-up d2"><div class="who-check">✓</div><span>You want long-term results — not another 30-day challenge.</span></div>
-      <div class="who-card fade-up d3"><div class="who-check">✓</div><span>You're ready for a sustainable system that fits real life.</span></div>
+      <div class="who-card fade-up"><div class="who-check">✓</div><span>You've gained 5 to 20 kg over the last few years and it won't shift.</span></div>
+      <div class="who-card fade-up d1"><div class="who-check">✓</div><span>Your blood reports show high sugar, fatty liver, high cholesterol or high blood pressure.</span></div>
+      <div class="who-card fade-up d2"><div class="who-check">✓</div><span>You're tired of starting and stopping diets.</span></div>
+      <div class="who-card fade-up d3"><div class="who-check">✓</div><span>You want to enjoy family dinners, travel and your favourite food without guilt.</span></div>
+      <div class="who-card fade-up d2"><div class="who-check">✓</div><span>You want to understand what's behind your numbers and what to do about them.</span></div>
+      <div class="who-card fade-up d3"><div class="who-check">✓</div><span>You're ready to follow a plan for at least 3 months.</span></div>
     </div>
+    <p class="who-not fade-up"><strong>Not for you if:</strong> you want a six pack in 30 days, you're looking for a detox or a quick fix, or you're not ready to commit for at least 3 months.</p>
   </div>
 </section>
 
@@ -657,11 +708,11 @@
       <h2 class="wf-hl">Why most weight loss plans fail.</h2>
     </div>
     <div class="wf-grid">
-      <div class="wf-card fade-up"><div class="wf-icon">✕</div><h3>Restrictive Meal Plans</h3><p>Cutting out carbs, sugar, and everything you enjoy is impossible to sustain.</p></div>
-      <div class="wf-card fade-up d1"><div class="wf-icon">✕</div><h3>All-or-Nothing Thinking</h3><p>One cheat meal turns into a cheat weekend, and you feel like you've failed.</p></div>
-      <div class="wf-card fade-up d2"><div class="wf-icon">✕</div><h3>No Focus on Root Causes</h3><p>Stress, sleep, hormones, insulin resistance, and habits are ignored.</p></div>
+      <div class="wf-card fade-up"><div class="wf-icon">✕</div><h3>Restrictive Meal Plans</h3><p>Cutting out carbs, sugar and everything you enjoy works for a few weeks. Then real life wins.</p></div>
+      <div class="wf-card fade-up d1"><div class="wf-icon">✕</div><h3>All-or-Nothing Thinking</h3><p>One business dinner turns into a lost week, and you start again on Monday.</p></div>
+      <div class="wf-card fade-up d2"><div class="wf-icon">✕</div><h3>No Focus on Root Causes</h3><p>Stress, sleep, insulin resistance and daily habits get ignored, so the weight comes back.</p></div>
     </div>
-    <p class="wf-transition fade-up d2">That's why FLS coaching is built around <em>changing your lifestyle</em> — not controlling it.</p>
+    <p class="wf-transition fade-up d2">That's why FLS coaching is built around <em>changing your lifestyle,</em> not controlling it.</p>
   </div>
 </section>
 
@@ -670,16 +721,16 @@
   <div class="fw-hd fade-up">
     <div class="chip">Your Method</div>
     <h2 class="fw-hl">The 5-Step <em>Health Transformation Framework.</em></h2>
-    <p class="fw-sub">How we get you there — a clear, repeatable path from assessment to lasting results.</p>
+    <p class="fw-sub">A clear path from your first assessment to results that last.</p>
   </div>
   <div class="fw-rail" id="fwRail">
     <span class="fw-line"></span>
     <div class="fw-steps">
-      <div class="fw-step"><span class="n">1</span><h3>Assess</h3><p>Full health &amp; lifestyle assessment, blood work review, and goal setting.</p></div>
-      <div class="fw-step"><span class="n">2</span><h3>Personalize</h3><p>A nutrition and movement plan built around your schedule and food preferences.</p></div>
-      <div class="fw-step"><span class="n">3</span><h3>Heal</h3><p>Improve metabolic health — stress, sleep, insulin sensitivity, daily habits.</p></div>
-      <div class="fw-step"><span class="n">4</span><h3>Build</h3><p>Sustainable routines and strength through progressive exercise and practical nutrition.</p></div>
-      <div class="fw-step"><span class="n">5</span><h3>Maintain</h3><p>Keep the weight off for life — without depending on strict diets.</p></div>
+      <div class="fw-step"><span class="n">1</span><h3>Assess</h3><p>A full health and lifestyle assessment, a bloodwork review and clear goals.</p></div>
+      <div class="fw-step"><span class="n">2</span><h3>Personalize</h3><p>A nutrition and training plan built around your schedule, your food and your travel.</p></div>
+      <div class="fw-step"><span class="n">3</span><h3>Improve</h3><p>Better sleep, lower stress, better insulin sensitivity and stronger daily habits.</p></div>
+      <div class="fw-step"><span class="n">4</span><h3>Build</h3><p>Strength and routines that hold up in your busiest weeks.</p></div>
+      <div class="fw-step"><span class="n">5</span><h3>Maintain</h3><p>Keep the weight off without depending on strict diets.</p></div>
     </div>
   </div>
 </section>
@@ -700,9 +751,9 @@
       <div>
         <div class="eyebrow eyebrow-purple fade-up">Meet your coach</div>
         <h2 class="about-hl fade-up d1">Hi, I'm <em>Sahil.</em></h2>
-        <p class="about-p fade-up d1">I wasn't always healthy. At my heaviest, I weighed over 125kg and struggled with the same cycle of motivation, dieting, and frustration that so many people face.</p>
-        <p class="about-p fade-up d2">After years of studying clinical exercise science and transforming my own health, I built FLS — a practical coaching system that helps busy individuals lose body fat and improve metabolic health without sacrificing their lifestyle.</p>
-        <p class="about-p fade-up d2">Today, I help clients build habits they can actually stick to — because the best diet is the one you can live with.</p>
+        <p class="about-p fade-up d1">I know what it's like to be stuck, because I was. I went to the US to study medicine weighing over 125 kg. I lost 50 kg there, and it changed what I wanted to do with my life.</p>
+        <p class="about-p fade-up d2">I switched to clinical exercise science and earned my degree from Grand Valley State University in Michigan. When I came back to India, I started coaching people online, and I built FLS to help busy professionals lose fat and improve their health markers without giving up the life they've built.</p>
+        <p class="about-p fade-up d2">Today I work 1:1 with business owners and professionals across India and abroad. I don't hand you a diet chart and disappear. We look at your bloodwork, your routine and your food, and we change them together.</p>
         <p class="about-quote fade-up d3">"The best diet is the one you can live with."</p>
       </div>
     </div>
@@ -715,7 +766,7 @@
     <div class="trans-hd fade-up">
       <div class="eyebrow eyebrow-purple" style="justify-content:center;">Real Transformations</div>
       <h2 class="trans-hl">Real people. <em>Real results.</em></h2>
-      <p style="color:var(--text2); font-size:1.0625rem;">Hover any card to see the data behind the transformation.</p>
+      <p style="color:var(--text2); font-size:1.0625rem;">Tap any card to see the numbers behind it.</p>
     </div>
     <div class="trans-arrows">
       <button type="button" id="flyPrev" aria-label="Scroll transformations left">‹</button>
@@ -729,46 +780,46 @@
       <div class="fly-card">
         <img class="bg" src="/static/1.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">Type 2 diabetes reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">Blood sugar improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">98 → 86 kg</text></svg></div>
-        <div class="fly-cap">Down <b>12 kg</b> (98 → 86 kg) — type 2 diabetes reversed.</div>
+        <div class="fly-cap">Down <b>12 kg</b> (98 → 86 kg), with improved blood sugar markers.</div>
       </div>
       <!-- card1.jpg -->
       <div class="fly-card">
         <img class="bg" src="/static/card1.jpg" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">7<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">7<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">62 → 55 kg</text></svg></div>
-        <div class="fly-cap"><b>7 kg</b> lighter (62 → 55 kg) — PCOD reversed.</div>
+        <div class="fly-cap"><b>7 kg</b> lighter (62 → 55 kg), with improved PCOD symptoms.</div>
       </div>
       <!-- 2.png -->
       <div class="fly-card">
         <img class="bg" src="/static/2.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">58 → 50 kg</text></svg></div>
-        <div class="fly-cap">Lost <b>8 kg</b> (58 → 50 kg) and reversed PCOD.</div>
+        <div class="fly-cap">Lost <b>8 kg</b> (58 → 50 kg), with improved PCOD symptoms.</div>
       </div>
       <!-- 3.png -->
       <div class="fly-card">
         <img class="bg" src="/static/3.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">9<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">9<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">62 → 53 kg</text></svg></div>
-        <div class="fly-cap">From <b>62 kg to 53 kg</b> — 9 kg down, PCOD reversed.</div>
+        <div class="fly-cap">From <b>62 kg to 53 kg</b>, 9 kg down, with improved PCOD symptoms.</div>
       </div>
       <!-- 4.png -->
       <div class="fly-card">
         <img class="bg" src="/static/4.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">60 → 52 kg</text></svg></div>
-        <div class="fly-cap">Lost <b>8 kg</b> (60 → 52 kg) — PCOD reversed.</div>
+        <div class="fly-cap">Lost <b>8 kg</b> (60 → 52 kg), with improved PCOD symptoms.</div>
       </div>
     </div>
   </div>
@@ -779,48 +830,52 @@
       <div class="fly-card">
         <img class="bg" src="/static/5.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">12<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">74 → 62 kg</text></svg></div>
-        <div class="fly-cap">Down <b>12 kg</b> (74 → 62 kg) — PCOD reversed.</div>
+        <div class="fly-cap">Down <b>12 kg</b> (74 → 62 kg), with improved PCOD symptoms.</div>
       </div>
       <!-- 6.png -->
       <div class="fly-card">
         <img class="bg" src="/static/6.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD reversed</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">PCOD symptoms improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">62 → 54 kg</text></svg></div>
-        <div class="fly-cap"><b>8 kg</b> lighter (62 → 54 kg) — PCOD reversed.</div>
+        <div class="fly-cap"><b>8 kg</b> lighter (62 → 54 kg), with improved PCOD symptoms.</div>
       </div>
       <!-- 7.png -->
       <div class="fly-card">
         <img class="bg" src="/static/7.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">22<small>kg</small></div><div class="lbl">Blood pressure resolved</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">22<small>kg</small></div><div class="lbl">Blood pressure improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,26 85,54 150,86 215,118"/><circle cx="20" cy="26" r="3.5"/><circle cx="85" cy="54" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="118" r="3.5"/><text x="76" y="140">82 → 60 kg</text></svg></div>
-        <div class="fly-cap"><b>22 kg</b> down (82 → 60 kg) — blood pressure resolved.</div>
+        <div class="fly-cap"><b>22 kg</b> down (82 → 60 kg), with improved blood pressure readings.</div>
       </div>
       <!-- 8.png -->
       <div class="fly-card">
         <img class="bg" src="/static/8.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">6<small>kg</small></div><div class="lbl">Bloating &amp; acidity resolved</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">6<small>kg</small></div><div class="lbl">Less bloating &amp; acidity</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,34 85,58 150,84 215,110"/><circle cx="20" cy="34" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="84" r="3.5"/><circle cx="215" cy="110" r="3.5"/><text x="76" y="140">72 → 66 kg</text></svg></div>
-        <div class="fly-cap">Lost <b>6 kg</b> (72 → 66 kg) — chronic bloating and acidity resolved.</div>
+        <div class="fly-cap">Lost <b>6 kg</b> (72 → 66 kg), with much less bloating and acidity.</div>
       </div>
       <!-- 9.png -->
       <div class="fly-card">
         <img class="bg" src="/static/9.png" alt="">
         <div class="fly-grad"></div>
-        <span class="fly-hint">Hover for data</span>
-        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">Blood pressure normalized</div></div>
+        <span class="fly-hint">Tap to see the numbers</span>
+        <div class="fly-stat"><div class="big">8<small>kg</small></div><div class="lbl">Blood pressure improved</div></div>
         <div class="fly-reveal"><svg class="fly-chart" viewBox="0 0 240 150"><polyline points="20,30 85,58 150,86 215,112"/><circle cx="20" cy="30" r="3.5"/><circle cx="85" cy="58" r="3.5"/><circle cx="150" cy="86" r="3.5"/><circle cx="215" cy="112" r="3.5"/><text x="76" y="140">78 → 70 kg</text></svg></div>
-        <div class="fly-cap">Down <b>8 kg</b> (78 → 70 kg) — blood pressure back in the normal range.</div>
+        <div class="fly-cap">Down <b>8 kg</b> (78 → 70 kg), with blood pressure readings back in the normal range.</div>
       </div>
     </div>
+  </div>
+
+  <div class="sec-in">
+    <p class="trans-note">Shared with each client's permission. Results vary from person to person and depend on following the plan. FLS coaching does not replace medical care.</p>
   </div>
 </section>
 
@@ -829,17 +884,17 @@
   <div class="sec-in">
     <div class="inc-hd fade-up">
       <div class="chip">The Program</div>
-      <h2 class="inc-hl">Everything you need to succeed.</h2>
+      <h2 class="inc-hl">Everything you need, <em>in one plan.</em></h2>
     </div>
     <div class="inc-grid2">
-      <div class="inc-row2 fade-up"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Personalized nutrition plan</span></div>
-      <div class="inc-row2 fade-up"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Flexible meal structure (no banned foods)</span></div>
-      <div class="inc-row2 fade-up d1"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Strength training &amp; activity guidance</span></div>
-      <div class="inc-row2 fade-up d1"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Blood work analysis &amp; recommendations</span></div>
-      <div class="inc-row2 fade-up d2"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Weekly progress reviews</span></div>
-      <div class="inc-row2 fade-up d2"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Daily WhatsApp support &amp; accountability</span></div>
-      <div class="inc-row2 fade-up d3"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Habit, sleep, and stress management coaching</span></div>
-      <div class="inc-row2 fade-up d3"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Travel, restaurant &amp; special occasion strategies</span></div>
+      <div class="inc-row2 fade-up"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Personalised nutrition plan built around food you like</span></div>
+      <div class="inc-row2 fade-up"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Flexible meal structure, with no banned foods</span></div>
+      <div class="inc-row2 fade-up d1"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Strength training and activity plan for your schedule</span></div>
+      <div class="inc-row2 fade-up d1"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Bloodwork panel, review and recommendations</span></div>
+      <div class="inc-row2 fade-up d2"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Weekly progress reviews with Sahil</span></div>
+      <div class="inc-row2 fade-up d2"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Daily WhatsApp support and accountability</span></div>
+      <div class="inc-row2 fade-up d3"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Sleep, stress and habit coaching</span></div>
+      <div class="inc-row2 fade-up d3"><div class="inc-check2"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C8F904" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Plans for travel, restaurants and business dinners</span></div>
     </div>
   </div>
 </section>
@@ -852,10 +907,10 @@
       <h2 class="how-hl">Your <em>journey</em> starts here.</h2>
     </div>
     <div class="how-row">
-      <div class="how-step fade-up"><div class="how-num">1</div><h3>Book a Call</h3><p>Book a free consultation call to discuss your goals and history.</p></div>
-      <div class="how-step fade-up d1"><div class="how-num">2</div><h3>Complete Assessment</h3><p>Complete your health and lifestyle assessment, including any bloodwork.</p></div>
-      <div class="how-step fade-up d2"><div class="how-num">3</div><h3>Get Your Plan</h3><p>Receive your personalized transformation plan, built for your life.</p></div>
-      <div class="how-step fade-up d3"><div class="how-num">4</div><h3>Transform Together</h3><p>Work together over the next few months to build a healthier, stronger you.</p></div>
+      <div class="how-step fade-up"><div class="how-num">1</div><h3>Book a Free Call</h3><p>A 30 minute call with Sahil to go through your health history, routine and goals.</p></div>
+      <div class="how-step fade-up d1"><div class="how-num">2</div><h3>Get Your Bloodwork Done</h3><p>We get your bloodwork done early, so your plan is built on real numbers.</p></div>
+      <div class="how-step fade-up d2"><div class="how-num">3</div><h3>Get Your Plan</h3><p>In the first 2 weeks we learn what you eat and how you live, then build a plan made for you.</p></div>
+      <div class="how-step fade-up d3"><div class="how-num">4</div><h3>Transform Together</h3><p>Daily check-ins, weekly reviews and a plan that changes as you progress, over 3 or 6 months.</p></div>
     </div>
   </div>
 </section>
@@ -868,10 +923,13 @@
       <h2 class="faq-hl">Frequently asked questions.</h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item fade-up"><div class="faq-q" onclick="toggleFaq(this)">Will I have to give up rice, bread, or desserts?<span class="plus">+</span></div><div class="faq-a">No. We focus on balance and portion control, not restriction.</div></div>
-      <div class="faq-item fade-up d1"><div class="faq-q" onclick="toggleFaq(this)">Do I need to join a gym?<span class="plus">+</span></div><div class="faq-a">Not necessarily. Your plan is built around your current lifestyle and resources.</div></div>
-      <div class="faq-item fade-up d2"><div class="faq-q" onclick="toggleFaq(this)">Can this help if I have PCOD or Type 2 Diabetes?<span class="plus">+</span></div><div class="faq-a">Yes. Many of our clients come to us with metabolic conditions, and the coaching is designed to improve the underlying lifestyle factors that contribute to them. Results vary and this is not a substitute for medical care — always consult your physician before changing any medication.</div></div>
-      <div class="faq-item fade-up d3"><div class="faq-q" onclick="toggleFaq(this)">How quickly can I expect results?<span class="plus">+</span></div><div class="faq-a">Most clients start noticing changes in energy, habits, and body composition within the first few weeks, with steady fat loss over the following months.</div></div>
+      <div class="faq-item fade-up"><div class="faq-q" onclick="toggleFaq(this)">Will I have to give up rice, bread or desserts?<span class="plus">+</span></div><div class="faq-a">No. We work on balance and portions, not banned foods. Your plan includes the food you already enjoy.</div></div>
+      <div class="faq-item fade-up d1"><div class="faq-q" onclick="toggleFaq(this)">Do I need to join a gym?<span class="plus">+</span></div><div class="faq-a">No. Your plan is built around what you have, whether that's a gym, a home setup or a hotel room.</div></div>
+      <div class="faq-item fade-up d2"><div class="faq-q" onclick="toggleFaq(this)">Can this help if I have PCOD, Type 2 Diabetes or fatty liver?<span class="plus">+</span></div><div class="faq-a">Many of our clients come to us with high blood sugar, PCOD, fatty liver or high cholesterol. The coaching works on the lifestyle factors behind them: food, activity, sleep and stress. Results vary, and coaching is not a substitute for medical care. Keep working with your doctor, and never change your medication without their advice.</div></div>
+      <div class="faq-item fade-up d3"><div class="faq-q" onclick="toggleFaq(this)">How quickly will I see results?<span class="plus">+</span></div><div class="faq-a">Most clients notice more energy and better sleep in the first 2 to 3 weeks. Fat loss is steady over the following months. A typical client loses 3 to 10 kg over the program, depending on where they start.</div></div>
+      <div class="faq-item fade-up d1"><div class="faq-q" onclick="toggleFaq(this)">How much does it cost?<span class="plus">+</span></div><div class="faq-a">It depends on your goals, your health history and how much support you need. Sahil will go through the options with you on your free call and recommend the program that fits.</div></div>
+      <div class="faq-item fade-up d2"><div class="faq-q" onclick="toggleFaq(this)">What if it doesn't work for me?<span class="plus">+</span></div><div class="faq-a">If you follow the plan for the first 3 weeks and don't see progress, you get a full refund.</div></div>
+      <div class="faq-item fade-up d3"><div class="faq-q" onclick="toggleFaq(this)">What happens on the free call?<span class="plus">+</span></div><div class="faq-a">We go through your health history, symptoms, daily routine and diet. You'll leave knowing where you stand and what to do next, whether or not you join.</div></div>
     </div>
   </div>
 </section>
@@ -880,11 +938,11 @@
 <section id="final-cta" class="sec">
   <div class="fcta-in">
     <div class="eyebrow eyebrow-purple fade-up" style="justify-content:center;">Take the first step</div>
-    <h2 class="fcta-hl fade-up d1">You've tried doing it alone. Maybe it's time for a <em>different approach.</em></h2>
-    <p class="fcta-sub fade-up d2">You don't need another crash diet. You don't need to wait for the "perfect time." You need a simple, sustainable system that works with your life — not against it.</p>
+    <h2 class="fcta-hl fade-up d1">You've built everything else. <em>Now build your health.</em></h2>
+    <p class="fcta-sub fade-up d2">No crash diets and no waiting for the perfect Monday. Book a free call, and in 30 minutes you'll know where your health stands and what to do next.</p>
     <div class="fcta-btns fade-up d2">
       <button class="btn btn-purple btn-lg" onclick="openCalendly()">
-        Book a Free Call
+        Book a Free Consultation
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <button class="btn btn-wa btn-lg" onclick="openWhatsApp()">
@@ -892,14 +950,14 @@
         Message on WhatsApp
       </button>
     </div>
-    <p class="fcta-note fade-up d3"><strong>Limited spots available each month.</strong> Let's build a healthier body without giving up the life you love.</p>
+    <p class="fcta-note fade-up d3"><strong>We take on a limited number of new clients each month, so every client gets daily support.</strong> Every program comes with a 3 week money back guarantee.</p>
   </div>
 </section>
 
 <!-- ════════ FOOTER ════════ -->
 <footer>
   <div class="foot-in">
-    <div class="foot-brand"><strong>FLS</strong> — Health Transformation Coaching</div>
+    <div class="foot-brand"><strong>FLS</strong> · Health Transformation Coaching by Sahil Sanghrajka</div>
     <nav class="foot-links" aria-label="Footer navigation">
       <a href="#whofor">Who It's For</a>
       <a href="#framework">Framework</a>
@@ -907,8 +965,9 @@
       <a href="#transformations">Results</a>
       <a href="#how">How It Works</a>
       <a href="#faq">FAQ</a>
-      <a href="javascript:void(0)" onclick="openCalendly()">Book a Free Call</a>
+      <a href="javascript:void(0)" onclick="openCalendly()">Book a Free Consultation</a>
     </nav>
+    <p class="foot-disc">FLS provides lifestyle and fitness coaching. It is not medical advice and does not replace care from your doctor.</p>
   </div>
 </footer>
 
@@ -922,12 +981,29 @@
 
   const WHATSAPP_MSG = encodeURIComponent("Hi FLS! I'm interested in your health transformation coaching. Could you share details on pricing and availability?");
 
+  /* Conversion events for Meta Pixel and Google Tag Manager.
+     Privacy: only the event name is sent. No name, email, phone or
+     health details are ever passed to Meta or Google. */
+  function trackEvent(gtmEvent, metaEvent) {
+    try { window.dataLayer = window.dataLayer || []; dataLayer.push({ event: gtmEvent }); } catch(e) {}
+    try { if (window.fbq && metaEvent) fbq('track', metaEvent); } catch(e) {}
+  }
+
   function openCalendly() {
+    trackEvent('book_call_click');
     if (window.Calendly) { Calendly.initPopupWidget({ url: CALENDLY_URL }); }
     else { window.open(CALENDLY_URL, '_blank', 'noopener'); }
     return false;
   }
-  function openWhatsApp() { window.open('https://wa.me/' + WHATSAPP_NUM + '?text=' + WHATSAPP_MSG, '_blank', 'noopener'); }
+  function openWhatsApp() { trackEvent('whatsapp_click', 'Contact'); window.open('https://wa.me/' + WHATSAPP_NUM + '?text=' + WHATSAPP_MSG, '_blank', 'noopener'); }
+
+  /* Calendly tells the page when a call is actually booked. The message
+     also carries the invitee's booking links; those are ignored on purpose. */
+  window.addEventListener('message', function(e) {
+    if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
+      trackEvent('call_booked', 'Schedule');
+    }
+  });
 
   function toggleTheme() {
     const html = document.documentElement;
@@ -999,6 +1075,13 @@
     });
   })();
 
+
+  /* Result cards: tap to show the numbers (phones can't hover) */
+  document.addEventListener('click', function(e) {
+    const card = e.target.closest('.fly-card');
+    document.querySelectorAll('.fly-card.show').forEach(c => { if (c !== card) c.classList.remove('show'); });
+    if (card) card.classList.toggle('show');
+  });
 
   /* Transformation cards — manual nudge arrows (works with the auto-scroll) */
   (function() {
