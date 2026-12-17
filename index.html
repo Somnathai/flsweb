@@ -129,7 +129,6 @@
       font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
       text-transform: uppercase; margin-bottom: 1rem;
     }
-    .eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--purple); border-radius: 2px; }
     .eyebrow-purple { color: var(--purple-lt); }
     .chip {
       display: inline-block; padding: 0.35rem 1rem; border-radius: 100px;
@@ -549,7 +548,7 @@
 <nav id="nav">
   <div class="nav-in">
     <div class="nav-logo">
-      <a href="#hero" aria-label="FLS Health — home">
+      <a href="#hero" aria-label="FLS Health home">
         <img src="/static/logo.webp" width="56" height="56" alt="FLS Health" class="logo-img">
       </a>
     </div>
@@ -1114,9 +1113,13 @@
   const WHATSAPP_NUM = '916289983635';
   /* ↑↑↑ CHANGE THESE TWO LINES ↑↑↑ */
 
-  /* Lead tracker sheet: paste the Google Apps Script web app URL here.
-     While empty, form answers are not saved anywhere. */
-  const LEAD_SHEET_URL = '';
+  /* Lead tracker: every application is sent to the FLS Google Form, which
+     saves it as a row in the linked Google Sheet (owned by FLS). The entry
+     numbers are the form's question IDs, in this order:
+     Name, WhatsApp, Start, Budget, Result. */
+  const LEAD_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdiLnci_7u-n2t4oH8m9SrzE2vPk74NedOjHJc_HoQH1X6BNA/formResponse';
+  const LEAD_FIELDS = { name: 'entry.474949296', whatsapp: 'entry.72273098', start: 'entry.1047423302',
+                        budget: 'entry.334819717', result: 'entry.1146265004' };
 
   const WHATSAPP_MSG = encodeURIComponent("Hi FLS! I'm interested in your health transformation coaching. Could you share details on pricing and availability?");
 
@@ -1227,8 +1230,10 @@
   });
 
   function saveLead(data) {
-    if (!LEAD_SHEET_URL) return;
-    try { fetch(LEAD_SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(data) }); } catch(e) {}
+    if (!LEAD_FORM_URL) return;
+    const body = new URLSearchParams();
+    for (const k in LEAD_FIELDS) body.append(LEAD_FIELDS[k], data[k] || '');
+    try { fetch(LEAD_FORM_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }); } catch(e) {}
   }
 
   applyForm.addEventListener('submit', e => {
@@ -1240,7 +1245,7 @@
     const isBot = applyForm.website.value !== '';
     if (!isBot) {
       saveLead({ name: apName.value.trim(), whatsapp: apPhone.value.trim(), start: start, budget: budget,
-                 consent: 'Yes', result: goodFit ? 'Booking screen' : 'Not now' });
+                 result: goodFit ? 'Booking screen' : 'Not now' });
       try { window.dataLayer = window.dataLayer || []; dataLayer.push({ event: 'application_submitted', lead_fit: goodFit ? 'good_fit' : 'not_now' }); } catch(e) {}
       try { if (window.fbq) fbq('track', 'Lead'); } catch(e) {}
     }
